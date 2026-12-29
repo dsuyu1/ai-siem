@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed - community detection: Competing Cryptominer Purge on Linux
 
-- `detections/community/linux_competing_cryptominer_purge-latest/`: a shell's own `kill` of a rival miner, such as `sh -c kill $(pidof xmrig)`, now matches in `sh`, `bash` and `dash`, not only in BusyBox. The kill has to stand where a shell runs a command, so `sh -c echo pkill xmrig` and `pgrep -f 'pkill xmrig'` no longer match.
+- `detections/community/linux_competing_cryptominer_purge-latest/`: a shell's own `kill` of a rival miner, such as `sh -c kill $(pidof xmrig)`, now matches in `sh`, `bash` and `dash`, not only in BusyBox, also behind wrappers such as `timeout`, `chroot` or `su -c`. The kill has to stand where a shell runs a command, so `sh -c echo pkill xmrig` and `pgrep -f 'pkill xmrig'` no longer match. The testing note names the BusyBox forms that no longer match, such as a kill behind `ssh`.
 
 ### Added - community detection: Windows Attrib Setting System and Hidden Attributes on a User-Writable Path (DarkComet-Style)
 
